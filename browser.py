@@ -131,7 +131,7 @@ def start(wait=False):
 def page_of(pw):
     if not alive():
         sys.exit("Agent Chrome is not running — run: browser.py start")
-    b = pw.chromium.connect_over_cdp(CDP)
+    b = pw.chromium.connect_over_cdp(CDP, timeout=120000)  # many open tabs make attaching slow
     ctx = b.contexts[0]
     pages = [p for p in ctx.pages if not p.url.startswith(("devtools://", "chrome://"))]
     tab = os.environ.get("BR_TAB")  # BR_TAB=N picks tab N (from `tabs`); default = last tab
@@ -241,15 +241,19 @@ def tidy(dry=False, portals=False):
     status_of, portal = _tracker_urls(), _portal_domains()
     probe = "(() => { const t = document.body ? document.body.innerText.slice(0, 4000) : '';" \
             " return [t, (" + REQUIRED_EMPTY_JS + ")()]; })()"
+    def read(t):
+        try:
+            return _cdp_eval(t, probe) or ["", 0]
+        except Exception:
+            return None, 0  # frozen or crashed tab: judge by URL only
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(16) as pool:  # restored tabs can take seconds each to answer: read them together
+        probes = list(pool.map(read, tabs))
     seen, closed, kept = set(), [], []
-    for t in tabs:
+    for t, (text, empty_req) in zip(tabs, probes):
         url = t["url"]
         n = _norm(url)
         why = None
-        try:
-            text, empty_req = _cdp_eval(t, probe) or ["", 0]
-        except Exception:
-            text, empty_req = None, 0  # frozen or crashed tab: judge by URL only
         st = status_of.get(n, "")
         on_portal = any(d and d in n.split("/")[0] for d in portal)
         attention = bool(text and ATTENTION_RE.search(text))
