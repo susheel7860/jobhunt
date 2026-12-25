@@ -1,0 +1,14 @@
+# Your personal data never goes to git
+config.toml
+resume.html
+data/*
+!data/*.example.*
+apps/
+applications/
+scratch/
+*.pdf
+*.docx
+*.bak*
+.venv/
+__pycache__/
+.DS_Store

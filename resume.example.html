@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jane Doe - Resume</title>
+<!-- Copy to resume.html and replace everything with your own facts. Keep it to ONE page:
+     `jobagent.py pdf ID` refuses a tailored resume that prints to more than one page.
+     Tailoring only touches: .sub (headline), .sum (summary), the order of .sk rows and the terms in them,
+     the order of .proj blocks inside a .role, and dropping bullets to fit. Titles, dates and numbers never change. -->
+<style>
+  @page { size: 612pt 792pt; margin: 0 }
+  body { font: 10pt/1.35 "Helvetica Neue", Arial, sans-serif; color: #111; margin: 0; padding: 30pt 36pt; }
+  h1 { font-size: 20pt; margin: 0 }
+  .sub { font-size: 11pt; color: #333; margin: 2pt 0 4pt }
+  .contact { font-size: 9pt; color: #444 }
+  h2 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .5pt; border-bottom: 1px solid #999; margin: 10pt 0 4pt }
+  .sum { margin: 0 }
+  .sk { margin: 1pt 0 } .sk b { display: inline-block; min-width: 92pt }
+  .role { margin-top: 6pt } .role .head { display: flex; justify-content: space-between; font-weight: 600 }
+  .proj { margin: 3pt 0 0 } .proj ul { margin: 1pt 0 0 14pt; padding: 0 }
+  .edu { display: flex; justify-content: space-between }
+</style>
+</head>
+<body>
+  <h1>Jane Doe</h1>
+  <div class="sub">Backend and AI Engineer · Python, FastAPI, LLM applications · 5 years</div>
+  <div class="contact">Bengaluru, India · jane.doe@example.com · +91-90000-00000 · linkedin.com/in/your-handle · github.com/your-handle</div>
+
+  <h2>Summary</h2>
+  <p class="sum">Engineer with 5 years of production work on Python backends and, for the last two, LLM features. I built a retrieval-augmented support assistant that cut first-response time by 30%.</p>
+
+  <h2>Skills</h2>
+  <div class="sk"><b>AI / LLM</b> RAG, embeddings, prompt design, evaluation sets, LangChain</div>
+  <div class="sk"><b>Backend</b> Python, FastAPI, REST APIs, PostgreSQL, Redis</div>
+  <div class="sk"><b>Cloud / DevOps</b> AWS (EC2, S3, RDS), Docker, GitHub Actions</div>
+
+  <h2>Experience</h2>
+  <div class="role">
+    <div class="head"><span>Senior Software Engineer, Example Corp</span><span>Jan 2023 to present</span></div>
+    <div class="proj"><b>Support assistant</b>
+      <ul><li>Built a retrieval-augmented assistant over 20,000 help articles; first-response time fell 30%.</li>
+          <li>Wrote a 400-question evaluation set run on every change.</li></ul></div>
+  </div>
+  <div class="role">
+    <div class="head"><span>Software Engineer, Sample Ltd</span><span>Jul 2020 to Dec 2022</span></div>
+    <div class="proj"><ul><li>Built FastAPI services handling 2M requests a day on AWS.</li></ul></div>
+  </div>
+
+  <h2>Education</h2>
+  <div class="edu"><span>B.Tech, Computer Science, Example University</span><span>2020</span></div>
+</body>
+</html>

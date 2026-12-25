@@ -1,0 +1,65 @@
+# jobhunt config. Copy to config.toml and fill in YOUR details (config.toml is git-ignored).
+# Example values are a made-up person.
+
+[profile]
+name = "Jane Doe"
+first_name = "Jane"
+last_name = "Doe"
+email = "jane.doe@example.com"
+phone = "+91-90000-00000"
+location = "Bengaluru, India"
+linkedin = "https://www.linkedin.com/in/your-handle"
+portfolio = ""
+github = "https://github.com/your-handle"
+years_experience = "5"
+base_resume = "resume.html"        # your one-page HTML resume (start from resume.example.html)
+facts_files = ["resume.html"]      # the ONLY sources of facts for resumes, letters and answers
+current_employer = ""              # never contacted, never applied to (also put it in avoid_companies)
+avoid_companies = []               # e.g. ["Current Corp", "Old Corp"]
+# "ASK" = the agent asks you the first time a form needs it, then writes your answer here.
+current_ctc = "ASK"
+expected_ctc = "PER_JOB"           # per job: upper half of the JD band, else a market estimate
+expected_ctc_floor = "ASK"         # never quote below this
+notice_period = "ASK"
+willing_to_relocate = "ASK"
+work_authorization = "ASK"         # e.g. "Indian citizen; authorized to work in India. Needs visa sponsorship elsewhere."
+# EEO / demographic questions are always answered "Prefer not to say" / "Decline".
+
+[search]
+# Kept if the title matches title_include, not title_exclude (case-insensitive regex), and the location matches.
+title_include = "(\\bai\\b|\\bml\\b|machine learning|\\bllm|genai|generative|data scientist|backend|python|software engineer|platform engineer)"
+title_exclude = "(intern|director|vp\\b|head of|principal|manager|sales|recruit|designer|marketing|legal|finance|support)"
+locations = ["india", "bengaluru", "bangalore", "delhi", "gurugram", "noida", "hyderabad", "pune", "mumbai", "chennai"]
+remote_ok = ["global", "anywhere", "worldwide", "apac", "asia"]
+min_score = 70            # fit score (0-100) needed to tailor + apply
+max_tailor_per_run = 0    # 0 = no limit
+followup_days = [7, 14]
+
+[apply]
+# false = fill the whole form, then STOP and ask before clicking Submit (recommended to start).
+# true  = submit without asking.
+auto_submit = false
+portal_max_per_site = 10  # applications per job site per run; 0 = no limit
+
+[browser]
+port = 9222
+profile = "~/.config/jobagent-chrome"
+
+[portals]
+# Searched (and quick-applied on, once your profile there is up to date) in the agent's own Chrome.
+sites = ["naukri.com", "linkedin.com/jobs", "instahyre.com", "wellfound.com", "foundit.in", "in.indeed.com",
+         "glassdoor.co.in", "workatastartup.com", "arc.dev", "himalayas.app", "welcometothejungle.com",
+         "remoteok.com", "weworkremotely.com", "remotive.com", "builtin.com", "news.ycombinator.com (monthly Who is hiring)"]
+
+# Optional: your own interview-prep notes site; `jobagent.py prep ID` links the pages that fit each job.
+[prep]
+site = ""
+always = []
+[prep.pages]
+# "system-design" = ["System design", "system design|distributed|scal"]
+
+# Companies with public job-board APIs. Slugs from job-boards.greenhouse.io/<slug>, jobs.lever.co/<slug>, jobs.ashbyhq.com/<slug>
+[companies]
+greenhouse = ["gitlab", "databricks", "mongodb", "elastic", "twilio", "stripe", "datadog"]
+lever = ["cred", "meesho", "paytm"]
+ashby = ["openai", "langchain", "replit", "supabase", "deepgram"]

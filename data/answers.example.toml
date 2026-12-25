@@ -1,0 +1,65 @@
+# Answers to screening questions on job sites (Naukri chatbot, LinkedIn Easy Apply, short forms).
+# Copy to data/answers.toml and replace every value with YOUR facts. Example values are a made-up person.
+#
+# The rule that matters: only write what is true. A question the file doesn't cover is left for
+# you (the agent stops on that job) instead of being guessed. Years are worked out from your real
+# role dates and never rounded up.
+
+[facts]
+total_years = 5                 # total professional experience
+max_years_yes = 5               # "Do you have N+ years…?" with N above this → No
+current_ctc = 12                # current CTC, number only (in ctc_unit)
+current_monthly = 100000        # current monthly salary, for forms that ask per month
+ctc_unit = "LPA"                # how amounts are written, e.g. "LPA", "USD"
+default_expected = "20 LPA"     # used only when a run doesn't set a per-job figure
+notice_days = 60
+serving_notice = false
+currently_employed = true
+location = "Bengaluru"
+linkedin = "https://www.linkedin.com/in/your-handle"
+github = "https://github.com/your-handle"
+portfolio = ""
+bachelor_degree = true
+masters_degree = false
+graduation_year = 2020
+willing_to_relocate = true
+flexible = true                 # "comfortable with hybrid / willing to commute?" → Yes
+work_authorized_in = "india"    # "authorized to work in X?" → Yes only when X is this word
+needs_sponsorship_abroad = true
+employment_type = "Permanent"
+management_years = 0
+
+[skills]
+# Years per skill (regex, years). When a question names several skills, the smallest figure wins.
+skill_years = [
+  ["python", 5],
+  ["sql|postgres|database", 5],
+  ["fastapi|rest|api|backend|microservice", 4],
+  ["aws|cloud", 3],
+  ["docker|ci/?cd", 3],
+  ["llm|large language|gen ?ai|generative|rag|agent|langchain|prompt|embedding|vector", 2],
+  ["machine learning|\\bml\\b|deep learning", 3],
+]
+
+# Things you have used for real: "Do you have experience with X?" → Yes
+have = "python|fastapi|sql|postgres|docker|aws|llm|gen ?ai|rag|langchain|agent|prompt|machine learning|git|linux|rest|api"
+
+# Things you have NOT used: → No, and 0 years
+lack = "\\bjava\\b|scala|golang|\\.net|c\\+\\+|react|angular|kubernetes|k8s|azure|gcp|spark|salesforce|ph\\.?d"
+
+# Things you only partly know: never auto-answered, the agent stops and leaves the question for you
+unsure = "terraform|kafka|airflow|sagemaker|pinecone|langfuse|ragas|deepeval|promptfoo|langsmith"
+
+# Free-text questions: the first `match` (regex, case ignored) that fits the question wins.
+# Keep each answer to facts on your resume, in your own words.
+[[text]]
+match = "(describe|tell us about|explain).*(project|llm|ai system)"
+answer = "I built a retrieval-augmented support assistant in Python and FastAPI on AWS. It answers from 20,000 help articles and cut first-response time by 30%. I wrote its evaluation set of 400 questions."
+
+[[text]]
+match = "why (do you want|are you interested)|tell us about yourself|anything else|additional information"
+answer = "I build LLM features and the Python backends behind them. Most of my work in the last two years is retrieval, evaluation and API design on AWS. This role is close to that."
+
+[[text]]
+match = "programming languages"
+answer = "Python, SQL, Bash"
